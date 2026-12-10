@@ -12,10 +12,11 @@ from __future__ import annotations
 GATE_CATHODE_CM = 5.18
 LEVEL_ABOVE_GATE_CM = 0.4          # 4 mm LXe above the gate since SR-2026.2 (user, 2026-10-01)
 EPS_RATIO = 1.96                   # eps(LXe) / eps(GXe)
-# gate-anode gap per period: (last run, gap [cm], xams-sim detector). Up to SR-2026.3 the anode hung ring side down:
-# 9.30 mm between the foils (survey 2026-11-17, drawing 2026-11-21: xams_sr2026_3 geometry v8); flipped at the opening
-# of 2026-11-17 (foil down): 8 mm from the next fill on (xams_sr2026_4). Last run before the opening: 8109.
-GAP_PERIODS = [(8109, 0.930, "xams_sr2026_3"), (None, 0.80, "xams_sr2026_4")]
+# gate-anode gap per period: (last run, gap [cm], xams-sim detector). The anode hangs ring side down: 9.30 mm between
+# the foils (survey 2026-11-17, drawing 2026-11-21: xams_sr2026_3 geometry v8). It is flipped (foil down, 8 mm,
+# xams_sr2026_4) when the detector is taken apart in January 2027 (user, 2026-12-10; not at an opening in November as
+# assumed before). Then: [(<last run before that opening>, 0.930, "xams_sr2026_3"), (None, 0.80, "xams_sr2026_4")].
+GAP_PERIODS = [(None, 0.930, "xams_sr2026_3")]
 GATE_ANODE_CM = GAP_PERIODS[-1][1]                                  # the current detector
 
 
